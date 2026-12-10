@@ -6,10 +6,10 @@ Personal portfolio of Anish S H. One static page with no build step: `index.html
 
 Open `index.html` in a browser.
 
-## Add your résumé
+## Updating the résumé
 
-Put your résumé in this folder as `resume.pdf`. A "Résumé" button appears in the top bar automatically once the site
-is served over http(s). It stays hidden when the file is missing.
+The site serves `resume.pdf` from this folder: it opens from the top bar and downloads from the hero and Contact
+buttons as `Anish-S-H-Resume.pdf`. To update it, replace `resume.pdf` with the new file, commit and push.
 
 ## Publish for free
 
