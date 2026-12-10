@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Anish S H, live at **https://portfolio-umber-tau-85.vercel.app**.
+Personal portfolio of Anish S H, live at **https://anish-sh.vercel.app**.
 
 One static page with no build step: `index.html` plus `assets/`.
 
