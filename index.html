@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anish S H</title>
+<meta name="claude:search" content="A personal portfolio for a backend and distributed-systems developer. Visitors browse projects, measured engineering results, open-source contributions and contact details. Dark charcoal with an orange glow, a centred floating navigation pill, project cards and a chaos-drill latency chart. Also a developer portfolio, personal website or resume site.">
+<meta name="description" content="Anish S H: full-stack developer focused on backend and distributed systems. Projects, measured results and open-source work.">
+<meta property="og:title" content="Anish S H">
+<meta property="og:description" content="Backend and distributed systems. I build systems, break them on purpose, and keep the numbers.">
+<meta property="og:image" content="assets/collaboration.webp">
+<meta name="theme-color" content="#1a1d23">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, with energy: an engineer's portfolio for recruiters and engineers
+   IDEA an instrument panel at night: dark casing, glowing orange pointer, readouts
+   PICTURE the CodeXync chaos drill drawn as a live trace across the first screen
+   COLOUR slate #1a1d23, light ink, orange #ff5a1f leading, amber #ffb020 supporting; light mode is aluminium
+   TYPE Space Grotesk 600/700 for display, Inter for text, JetBrains Mono for small labels
+   LAYOUT centred floating nav; hero text left, readouts right; trace full width beneath; phone stacks in that order */
+:root{color-scheme:dark light;--bg:light-dark(#eceef1,#1a1d23);--panel:light-dark(#ffffff,#22262d);--panel2:light-dark(#f4f5f7,#2a2e36);--ink:light-dark(#0d0e10,#f1f2f5);--soft:light-dark(#555a63,#9ba2ae);--rule:light-dark(#d9dce1,#333842);--grid:light-dark(#e0e3e7,#22262d);--hot:#ff5a1f;--amber:#ffb020;--hotink:light-dark(#c63d00,#ff7c48);--glow:light-dark(rgba(255,90,31,.10),rgba(255,90,31,.09));--display:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 80% -10%,var(--glow),transparent 70%),radial-gradient(700px 480px at -5% 28%,light-dark(rgba(255,176,32,.08),rgba(255,176,32,.035)),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask:linear-gradient(#000 0,#000 35%,transparent 100%);mask:linear-gradient(#000 0,#000 35%,transparent 100%)}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--hot)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:21px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1160px;margin-inline:auto}
+.band{padding-block:clamp(72px,9vw,128px);padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
+.soft{color:var(--soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.navbar{position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;justify-content:center;padding-inline:12px;pointer-events:none}
+.nav{pointer-events:auto;display:flex;align-items:center;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:999px;background:light-dark(rgba(255,255,255,.75),rgba(34,38,45,.78));border:1px solid var(--rule);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--soft);font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);background:var(--panel2)}
+.nav a.cta{background:var(--hot);color:#1a0700;font-weight:600}
+.nav a.cta:hover{background:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--hot)}
+.btn.solid{background:linear-gradient(135deg,var(--hot),var(--amber));border-color:transparent;color:#1a0700;font-weight:600}
+.btn svg{width:18px;height:18px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);color:var(--hotink);margin-bottom:18px}
+.kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.hero{padding-top:clamp(132px,15vw,184px)}
+.hero-grid{display:grid;gap:clamp(40px,5vw,72px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}
+.hero h1{font-size:clamp(56px,8.4vw,112px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.hero .role{font-family:var(--display);font-size:clamp(21px,2.3vw,28px);font-weight:500;letter-spacing:-.01em;margin-top:22px;line-height:1.3}
+.hero .lead{font-size:17.5px;color:var(--soft);margin-top:14px;max-width:32em}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.status{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:var(--soft)}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d67f;box-shadow:0 0 0 3px rgba(52,214,127,.18)}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.read{padding:22px 22px 20px;border-radius:18px;background:var(--panel);border:1px solid var(--rule);transition:border-color .2s,transform .2s}
+.read:hover{border-color:var(--hot);transform:translateY(-3px)}
+.read b{display:block;font-family:var(--display);font-size:clamp(30px,3.2vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.read span{display:block;font-size:14px;color:var(--soft);margin-top:10px;line-height:1.5}
+.read b i{font-style:normal;color:var(--hotink)}
+.scope{margin-top:clamp(48px,6vw,80px);background:var(--panel);border:1px solid var(--rule);border-radius:24px;padding:28px 28px 18px;box-shadow:0 40px 100px -50px var(--glow)}
+.scope header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.scope header p{font-size:14.5px}
+.fig{position:relative;height:300px;margin-top:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.fig .lbl{fill:var(--ink);font-weight:600}
+.fig .hot{fill:var(--hotink);font-weight:500}
+.trace{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s ease-out .3s forwards;filter:drop-shadow(0 0 6px rgba(255,90,31,.5))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head p{font-size:17px;color:var(--soft);max-width:34em}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;padding:clamp(24px,3.5vw,44px);border-radius:28px;background:var(--panel);border:1px solid var(--rule);position:relative;overflow:hidden}
+.feature::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 320px at 0% 0%,var(--glow),transparent 70%);pointer-events:none}
+.feature>*{position:relative}
+.shots{position:relative;padding-bottom:7%}
+.shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#111}
+.shot.back{position:absolute;width:58%;right:-3%;bottom:0;transform:rotate(3deg);box-shadow:0 24px 60px -24px rgba(0,0,0,.65);transition:transform .3s}
+.shots:hover .shot.back{transform:rotate(1deg) translateY(-6px)}
+.tag-kind{display:inline-block;font:500 12.5px/1 var(--mono);padding:7px 11px;border-radius:999px;background:var(--glow);color:var(--hotink)}
+.feature h3{font-size:clamp(30px,3.2vw,40px);margin-top:20px;letter-spacing:-.03em}
+.feature .sub{font-size:17px;margin-top:14px;color:var(--soft)}
+ul.facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+ul.facts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;line-height:1.55;font-size:15.5px}
+ul.facts li::before{content:"";width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--hot);transform:rotate(45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tags span{font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--rule);color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:24px;padding:30px 28px 26px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--hot) 55%,var(--rule));box-shadow:0 30px 70px -36px var(--glow)}
+.card .tag-kind{align-self:flex-start}
+.card h3{margin-top:22px;font-size:23px}
+.card p{margin-top:12px;color:var(--soft);font-size:15.5px;line-height:1.65}
+.card .tags{margin-top:auto;padding-top:24px}
+.card .foot{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.card .foot a{text-decoration:none;color:var(--ink)}
+.card .foot a:hover{color:var(--hotink)}
+.fix{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) max-content;gap:12px 40px;align-items:center;padding:26px 30px;border-radius:22px;background:var(--panel);border:1px solid var(--rule)}
+.fix+.fix{margin-top:16px}
+.fix .what{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.fix .what small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0;color:var(--soft);font-size:14px;margin-top:6px}
+.bars{display:grid;gap:10px}
+.bar{height:10px;border-radius:5px;background:var(--rule)}
+.bar.after{background:linear-gradient(90deg,var(--hot),var(--amber))}
+.bars .row{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;align-items:center;font:500 12.5px var(--mono);color:var(--soft)}
+.fix .delta{text-align:right;font-size:14px;color:var(--soft)}
+.fix .delta b{display:block;font-family:var(--display);font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:24px;padding:32px 30px}
+.box-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.org{font-size:14.5px;color:var(--soft);margin-top:6px}
+.big{font-family:var(--display);font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--hotink)}
+.prs{list-style:none;padding:0;margin:24px 0 0}
+.prs li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.55}
+.prs a.n{font:500 14px/1.6 var(--mono);color:var(--hotink);text-decoration:none}
+.prs code{font:13px/1.4 var(--mono);overflow-wrap:anywhere;color:var(--ink);background:var(--panel2);padding:1px 6px;border-radius:5px}
+dl{margin:22px 0 0}
+dl div{padding:14px 0;border-top:1px solid var(--rule)}
+dt{font:500 12.5px/1.4 var(--mono);color:var(--soft)}
+dd{margin:6px 0 0;font-size:15.5px;line-height:1.55}
+.contact-card{position:relative;overflow:hidden;border-radius:32px;padding:clamp(36px,6vw,80px);background:linear-gradient(135deg,var(--hot),#ff7a1a 55%,var(--amber));color:#170600}
+.contact-card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/40px 40px;pointer-events:none}
+.contact-card>*{position:relative;z-index:1}
+.contact-card h2{font-size:clamp(36px,5.4vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1;max-width:12em}
+.contact-card p{font-size:18px;margin-top:20px;max-width:34em}
+.contact-card a{color:#170600}
+.contact-card .mail{display:inline-block;margin-top:28px;font-family:var(--display);font-size:clamp(18px,5vw,32px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere;text-decoration-color:rgba(23,6,0,.35)}
+.contact-card .btn{background:rgba(255,255,255,.22);border-color:rgba(23,6,0,.3);color:#170600}
+.contact-card .btn.solid{background:#170600;color:#ffb020;border-color:#170600}
+footer{font-size:14px;color:var(--soft)}
+.foot-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:48px;border-top:1px solid var(--rule)}
+.foot-name{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.foot-id p{margin-top:8px;max-width:24em}
+.foot-col{display:flex;flex-direction:column;gap:10px}
+.foot-col h4{margin:0 0 4px;font:500 12.5px/1.4 var(--mono);color:var(--ink)}
+.foot-col a,.foot-bottom a{text-decoration:none;color:var(--soft);transition:color .2s}
+.foot-col a:hover,.foot-bottom a:hover{color:var(--hotink)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.trace{stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(max-width:960px){.hero-grid,.feature,.sec-head{grid-template-columns:minmax(0,1fr)}.cards,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.back{display:none}.shots{padding-bottom:0}}
+@media(max-width:640px){.foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-id{grid-column:1/-1}body{font-size:16px}.cards,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.fix{grid-template-columns:minmax(0,1fr);padding:22px}.fix .delta{text-align:left}.fig{height:260px}.nav a{padding:8px 12px;font-size:14px}.nav a.hide-s{display:none}.scope{padding:20px 16px 12px}.card,.box{padding:24px 22px}.reads{gap:10px}.read{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div class="navbar">
+  <nav class="nav" aria-label="Main">
+    <a href="#home" class="on hide-s">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#engineering" class="hide-s">Engineering</a>
+    <a href="#open-source">Open source</a>
+    <a href="#about">About</a>
+    <a href="resume.pdf" id="resume" hidden>Résumé</a>
+    <a href="#contact" class="cta">Contact</a>
+  </nav>
+</div>
+
+<header class="band hero" id="home" style="padding-bottom:clamp(48px,6vw,88px)">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Anish S H</h1>
+        <p class="role">Backend and distributed systems developer</p>
+        <p class="lead">I build systems, break them on purpose, and keep the numbers. Computer science student at DSCE, Bengaluru.</p>
+        <div class="links">
+          <a class="btn solid" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/AnishCoder2006"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/anish-s-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        </div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to backend and SDE roles</p>
+      </div>
+      <div class="reads" aria-label="Key numbers">
+        <div class="read"><b class="num"><i>0</i> of 2,368</b><span>edits lost while servers were killed under load</span></div>
+        <div class="read"><b class="num">50 of 200</b><span>runs admitted at a cap of 50, after fixing a race</span></div>
+        <div class="read"><b class="num">7</b><span>merged open-source PRs, 3 to OpenTelemetry Go</span></div>
+        <div class="read"><b class="num">1905</b><span>peak LeetCode rating, Knight badge</span></div>
+      </div>
+    </div>
+
+    <section class="scope" aria-labelledby="scope-title">
+      <header>
+        <h3 id="scope-title">Chaos drill on CodeXync: latency stayed flat through three failures</h3>
+        <p class="soft">Edit-to-peer latency, two live editors · SLO p95 ≤ 150 ms</p>
+      </header>
+      <div class="fig" id="scope" role="img" aria-label="Chart of four phases: baseline, sync node killed, Redis restarted, worker killed. p95 latency stays between 9 and 11 ms in every phase. A single spike reaches 522 ms when the node is killed. Recovery took 103, 53 and 38 milliseconds."></div>
+    </section>
+  </div>
+</header>
+
+<main>
+<section class="band" id="projects" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Projects</span><h2>Things I have built</h2></div>
+      <p>Personal projects, internship assignments and hackathon builds. Each repository has its own README with setup steps and results.</p>
+    </div>
+
+    <article class="feature">
+      <div class="shots">
+        <figure class="shot"><img src="assets/collaboration.webp" alt="Two people editing the same C++ file in CodeXync; the second user's cursor and name appear live" width="1440" height="860"></figure>
+        <figure class="shot back"><img src="assets/interactive-run.webp" alt="A program in the CodeXync terminal reading input the user types" width="1440" height="860" loading="lazy"></figure>
+      </div>
+      <div>
+        <span class="tag-kind">Featured · personal project</span>
+        <h3>CodeXync</h3>
+        <p class="sub">A real-time collaborative code editor. Several people edit one file, run it in a locked-down Docker sandbox, and accept AI fixes only after they have been tested.</p>
+        <ul class="facts">
+          <li><span>Yjs CRDTs synced across two server nodes through Redis: <b class="num">p95 62 ms</b> at 10 users in a room</span></li>
+          <li><span>Atomic Redis Lua admission with crash-safe leases fixed a race that let 192 of 200 runs past a cap of 50</span></li>
+          <li><span>Code in 11 languages runs with no network, read-only files and hard limits; <b class="num">8 of 8</b> attacks contained</span></li>
+          <li><span>OpenTelemetry tracing, SLO burn-rate alerts, Trivy-scanned releases with SBOMs</span></li>
+        </ul>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Yjs</span><span>Redis</span><span>BullMQ</span><span>PostgreSQL</span><span>Docker</span><span>FastAPI</span><span>OpenTelemetry</span></div>
+        <div class="links" style="margin-top:28px"><a class="btn solid" href="https://github.com/AnishCoder2006/Code-Xync">View the code</a><a class="btn" href="#engineering">How it was measured</a></div>
+      </div>
+    </article>
+
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="engineering" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Engineering</span><h2>Measured, fixed, measured again</h2></div>
+      <p>Four problems found in CodeXync by measuring, and what each fix changed. Grey is before, orange is after, each drawn to its own scale.</p>
+    </div>
+    <div id="fixlist"></div>
+  </div>
+</section>
+
+<section class="band" id="open-source" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Open source</span><h2>Seven merged pull requests</h2></div>
+      <p>Documentation in the OpenTelemetry Go SDK, and fixes and features during GirlScript Summer of Code 2026.</p>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <div class="box-head">
+          <div><h3>OpenTelemetry Go</h3><p class="org"><a href="https://github.com/open-telemetry/opentelemetry-go">open-telemetry/opentelemetry-go</a></p></div>
+          <span class="big num">3</span>
+        </div>
+        <ul class="prs">
+          <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9716">#9716</a><span>Documented every metric aggregation kind in <code>sdk/metric/metricdata</code></span></li>
+          <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9748">#9748</a><span>Documented the <code>log.EnabledParameters</code> fields and what a zero value means</span></li>
+          <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9749">#9749</a><span>Documented how each <code>SamplingResult</code> field affects a span in <code>sdk/trace</code></span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <div><h3>GirlScript Summer of Code 2026</h3><p class="org">AegisAI and GitHub Tracker</p></div>
+          <span class="big num">4</span>
+        </div>
+        <ul class="prs">
+          <li><a class="n" href="https://github.com/SdSarthak/AegisAI/pull/987">#987</a><span><a href="https://github.com/SdSarthak/AegisAI">AegisAI</a>: refactored API docstrings and improved test coverage</span></li>
+          <li><a class="n" href="https://github.com/SdSarthak/AegisAI/pull/861">#861</a><span>AegisAI: fixed the Windows venv commands in README and CONTRIBUTING</span></li>
+          <li><a class="n" href="https://github.com/SdSarthak/AegisAI/pull/864">#864</a><span>AegisAI: updated the copyright notice</span></li>
+          <li><a class="n" href="https://github.com/GitMetricsLab/github_tracker/pull/557">#557</a><span><a href="https://github.com/GitMetricsLab/github_tracker">GitHub Tracker</a>: username page with a loading state and error handling</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">About</span><h2>Background</h2></div>
+      <p>I like understanding why a system is built a certain way, then proving it holds up under concurrency, failure and load.</p>
+    </div>
+    <div class="grid3">
+      <div class="box">
+        <h3>Education</h3>
+        <dl>
+          <div><dt>Dayananda Sagar College of Engineering</dt><dd>B.E. Computer Science, 2026 to present</dd></div>
+          <div><dt>CGPA</dt><dd class="num">9.32 / 10</dd></div>
+          <div><dt>Certifications</dt><dd>Mastering MCP; Grokking the Fundamentals of System Design (Educative)</dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <h3>Problem solving</h3>
+        <dl>
+          <div><dt>LeetCode</dt><dd>Knight badge, peak rating <span class="num">1905</span>, <span class="num">200+</span> day streak</dd></div>
+          <div><dt>CodeChef</dt><dd>2★, peak rating <span class="num">1523</span></dd></div>
+          <div><dt>Hackathons</dt><dd>Top 10 of 90 teams at Colossus 3.0 (cyber-security); top 10 in the MCP track at Luminous 2025</dd></div>
+        </dl>
+      </div>
+      <div class="box">
+        <h3>Tools I use</h3>
+        <dl>
+          <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, C++, C</dd></div>
+          <div><dt>Backend and data</dt><dd>Node.js, Express, FastAPI, BullMQ, PostgreSQL, MongoDB, Redis, Qdrant</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, Redux Toolkit, Tailwind CSS</dd></div>
+          <div><dt>Infrastructure</dt><dd>Linux, Docker, Nginx, GitHub Actions, OpenTelemetry, Grafana</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" id="contact" style="padding-top:0;padding-bottom:clamp(48px,6vw,80px)">
+  <div class="wrap contact-card">
+    <h2>Actively looking for backend and SDE roles.</h2>
+    <p>If your team is building something interesting, I&rsquo;d love to hear about it. Email is the quickest way to reach me.</p>
+    <a class="mail" href="mailto:anishhhh2006@gmail.com">anishhhh2006@gmail.com</a>
+    <div class="links">
+      <a class="btn solid" href="mailto:anishhhh2006@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/AnishCoder2006">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/anish-s-h">LinkedIn</a>
+      <a class="btn" href="https://leetcode.com/u/AnishCoder2006/">LeetCode</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:0 36px">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a class="foot-name" href="#home">Anish S H</a>
+        <p>Backend and distributed systems. Bengaluru, India.</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <h4>Site</h4>
+        <a href="#projects">Projects</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#open-source">Open source</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/AnishCoder2006">GitHub</a>
+        <a href="https://www.linkedin.com/in/anish-s-h">LinkedIn</a>
+        <a href="https://leetcode.com/u/AnishCoder2006/">LeetCode</a>
+        <a href="mailto:anishhhh2006@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Anish S H</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const projects = [
+    { kind: "Personal project", name: "Gradely", text: "Student records with admin, teacher and student portals. Razorpay payments trigger an event-driven pipeline with idempotent consumers, so a payment is never processed twice.", tags: ["React", "Express", "MongoDB", "Redis", "Socket.IO", "Razorpay"], code: "https://github.com/AnishCoder2006/Gradely" },
+    { kind: "Personal project", name: "HirePulse", text: "AI job-hunt platform: live listings processed on BullMQ, résumés and cover letters tailored per posting, and a LangGraph mock-interview agent with voice input.", tags: ["React", "Node.js", "BullMQ", "FastAPI", "LangGraph", "Gemini"], code: "https://github.com/AnishCoder2006/HirePulse" },
+    { kind: "Internship assignment", name: "Digital Heroes", text: "Subscription platform for golf score tracking, a monthly prize draw and charity giving. The draw engine and prize maths are pure functions with 16 tests.", tags: ["Next.js 14", "Supabase", "PostgreSQL", "Razorpay", "Vitest"], code: "https://github.com/AnishCoder2006/Digital-Heroes", live: "https://digital-heroes-chi-teal.vercel.app" },
+    { kind: "Internship assignment", name: "Science Diagram Maker", text: "Asks Gemini for animated science diagrams as SVG, checks each against six rules in code, retries once with the exact failures, then a reviewer approves. 42 tests.", tags: ["Next.js", "TypeScript", "Gemini API", "SVG"], code: "https://github.com/AnishCoder2006/ScienceExperiment-", live: "https://science-experiment-nine.vercel.app" },
+    { kind: "Smart India Hackathon", name: "VoiceShield", text: "Detects spoofed and AI-cloned voices by combining a wav2vec2 model on ONNX Runtime with acoustic signals, for English and Indic languages.", tags: ["Python", "PyTorch", "ONNX", "FastAPI", "Next.js"], code: "https://github.com/AnishCoder2006/SIH26104-AI-Clone-Detector" },
+    { kind: "Odoo hackathon · team of 4", name: "DayFlow HRMS", text: "Full-stack HR management system with attendance, leave and payroll, including generated payslip PDFs.", tags: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"], code: "https://github.com/AnishCoder2006/DayFlow-" }
+  ];
+  document.getElementById("cards").innerHTML = projects.map(p => `
+    <article class="card">
+      <span class="tag-kind">${esc(p.kind)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.text)}</p>
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="foot">${p.live ? `<a href="${esc(p.live)}">Live demo ↗</a>` : ""}<a href="${esc(p.code)}">Code ↗</a></div>
+    </article>`).join("");
+
+  const phases = [
+    { name: "Baseline", short: "Baseline", p95: 11, max: 23, rec: null, edits: 369 },
+    { name: "Sync node killed", short: "Node kill", p95: 10, max: 522, rec: 103 },
+    { name: "Redis restarted", short: "Redis", p95: 9, max: 44, rec: 53 },
+    { name: "Worker killed", short: "Worker", p95: 10, max: 21, rec: 38 }
+  ];
+  const SLO = 150, TOP = 600;
+  const box = document.getElementById("scope");
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    const L = 44, R = 8, T = 36, B = 30, narrow = W < 520;
+    const pw = (W - L - R) / phases.length;
+    const y = v => T + (H - T - B) * (1 - v / TOP);
+    let s = `<defs><linearGradient id="spike" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--soft)" stop-opacity=".2"/><stop offset="1" stop-color="var(--soft)"/></linearGradient></defs>`;
+    [0, 150, 300, 450, 600].forEach(v => {
+      s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>`;
+      s += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    });
+    s += `<text x="${L - 8}" y="${T - 14}" text-anchor="end">ms</text>`;
+    let path = "";
+    phases.forEach((p, i) => {
+      const x0 = L + i * pw, cx = x0 + pw / 2;
+      if (i) s += `<line x1="${x0}" x2="${x0}" y1="${T - 8}" y2="${H - B}" stroke="var(--rule)"/>`;
+      s += `<text class="lbl" x="${cx}" y="${T - 14}" text-anchor="middle">${narrow ? p.short : p.name}</text>`;
+      s += `<line x1="${cx}" x2="${cx}" y1="${y(0)}" y2="${y(p.max)}" stroke="url(#spike)" stroke-width="2.5" stroke-linecap="round"/>`;
+      s += `<circle cx="${cx}" cy="${y(p.max)}" r="4" fill="var(--panel)" stroke="var(--soft)" stroke-width="2"/>`;
+      if (p.max >= 100) s += `<text x="${cx + 9}" y="${y(p.max) + 4}">max ${p.max} ms</text>`;
+      const a = x0 + pw * 0.12, b = x0 + pw * 0.88;
+      path += `${i ? "L" : "M"}${a},${y(p.p95)} L${b},${y(p.p95)} `;
+      s += `<text x="${cx}" y="${H - B + 20}" text-anchor="middle">${p.rec ? (narrow ? p.rec + " ms" : "recovered in " + p.rec + " ms") : (narrow ? "" : p.edits + " edits")}</text>`;
+    });
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(SLO)}" y2="${y(SLO)}" stroke="var(--amber)" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+    s += `<text class="hot" x="${W - R - 4}" y="${y(SLO) - 8}" text-anchor="end">SLO 150 ms</text>`;
+    s += `<path class="trace" d="${path}" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round" style="--len:${W * 2}"/>`;
+    s += `<text class="hot" x="${L + pw * 1.5 + 10}" y="${y(11) - 12}">p95 ${narrow ? "" : "stays at "}9–11 ms</text>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+  };
+  const scopeObserver = new ResizeObserver(draw);
+  scopeObserver.observe(box);
+
+  const fixes = [
+    { what: "Runs admitted at a cap of 50", how: "200 concurrent requests; atomic Lua script", before: 194, after: 50, bl: "192–194", al: "exactly 50" },
+    { what: "Sandbox start", how: "warm container pool, one use each", before: 670, after: 8, bl: "~670 ms", al: "~8 ms" },
+    { what: "C++ compile", how: "precompiled bits/stdc++.h", before: 8.8, after: 1.1, bl: "2.6–8.8 s", al: "0.5–1.1 s" },
+    { what: "p95 at 100 clients in a room", how: "profiled first: the load generator was the bottleneck", before: 3.9, after: 1.4, bl: "3.9 s", al: "0.3–1.4 s" }
+  ];
+  document.getElementById("fixlist").innerHTML = fixes.map(f => `
+    <div class="fix">
+      <div class="what">${esc(f.what)}<small>${esc(f.how)}</small></div>
+      <div class="bars">
+        <div class="row"><span>before</span><div class="bar" style="width:100%"></div></div>
+        <div class="row"><span>after</span><div class="bar after" style="width:${Math.max(2, f.after / f.before * 100).toFixed(1)}%"></div></div>
+      </div>
+      <div class="delta num"><b>${esc(f.al)}</b>from ${esc(f.bl)}</div>
+    </div>`).join("");
+
+  const links = [...document.querySelectorAll('.nav a[href^="#"]:not(.cta)')];
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) navObserver.observe(s); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const resume = document.getElementById("resume");
+  fetch("resume.pdf", { method: "HEAD" }).then(r => { if (r.ok) resume.hidden = false; }).catch(() => {});
+}
+</script>
+</body>
+</html>
