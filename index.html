@@ -185,7 +185,7 @@ footer{font-size:14px;color:var(--soft)}
       <div class="reads" aria-label="Key numbers">
         <div class="read"><b class="num"><i>0</i> of 2,368</b><span>edits lost while servers were killed under load</span></div>
         <div class="read"><b class="num">50 of 200</b><span>runs admitted at a cap of 50, after fixing a race</span></div>
-        <div class="read"><b class="num">7</b><span>merged open-source PRs, 3 to OpenTelemetry Go</span></div>
+        <div class="read"><b class="num">8</b><span>merged open-source PRs, 4 to OpenTelemetry Go</span></div>
         <div class="read"><b class="num">1905</b><span>peak LeetCode rating, Knight badge</span></div>
       </div>
     </div>
@@ -245,16 +245,17 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="open-source" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="kicker">Open source</span><h2>Seven merged pull requests</h2></div>
-      <p>Documentation in the OpenTelemetry Go SDK, and fixes and features during GirlScript Summer of Code 2026.</p>
+      <div><span class="kicker">Open source</span><h2>Eight merged pull requests</h2></div>
+      <p>A bug fix and documentation in the OpenTelemetry Go SDK, and fixes and features during GirlScript Summer of Code 2026.</p>
     </div>
     <div class="grid2">
       <div class="box">
         <div class="box-head">
           <div><h3>OpenTelemetry Go</h3><p class="org"><a href="https://github.com/open-telemetry/opentelemetry-go">open-telemetry/opentelemetry-go</a></p></div>
-          <span class="big num">3</span>
+          <span class="big num">4</span>
         </div>
         <ul class="prs">
+          <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9718">#9718</a><span>Fixed <code>Shutdown</code> in both OTLP metric exporters (gRPC and HTTP) ignoring its deadline while an export was in flight; it now cancels the export and returns. New tests reproduce the hang</span></li>
           <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9716">#9716</a><span>Documented every metric aggregation kind in <code>sdk/metric/metricdata</code></span></li>
           <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9748">#9748</a><span>Documented the <code>log.EnabledParameters</code> fields and what a zero value means</span></li>
           <li><a class="n" href="https://github.com/open-telemetry/opentelemetry-go/pull/9749">#9749</a><span>Documented how each <code>SamplingResult</code> field affects a span in <code>sdk/trace</code></span></li>
@@ -362,7 +363,7 @@ footer{font-size:14px;color:var(--soft)}
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const projects = [
-    { kind: "Personal project", name: "Gradely", text: "Student records with admin, teacher and student portals. Razorpay payments trigger an event-driven pipeline with idempotent consumers, so a payment is never processed twice.", tags: ["React", "Express", "MongoDB", "Redis", "Socket.IO", "Razorpay"], code: "https://github.com/AnishCoder2006/Gradely" },
+    { kind: "Personal project", name: "Gradely", text: "Student records with admin, teacher and student portals for grades, attendance and fees. Razorpay payments are signature-checked and processed exactly once, real-time updates reach every server instance through Redis, and CI runs 32 tests on each push.", tags: ["React", "TypeScript", "Express", "MongoDB", "Redis", "Socket.IO", "Razorpay"], code: "https://github.com/AnishCoder2006/Gradely", live: "https://gradely-virid.vercel.app" },
     { kind: "Personal project", name: "HirePulse", text: "AI job-hunt platform: live listings processed on BullMQ, résumés and cover letters tailored per posting, and a LangGraph mock-interview agent with voice input.", tags: ["React", "Node.js", "BullMQ", "FastAPI", "LangGraph", "Gemini"], code: "https://github.com/AnishCoder2006/HirePulse" },
     { kind: "Internship assignment", name: "Digital Heroes", text: "Subscription platform for golf score tracking, a monthly prize draw and charity giving. The draw engine and prize maths are pure functions with 16 tests.", tags: ["Next.js 14", "Supabase", "PostgreSQL", "Razorpay", "Vitest"], code: "https://github.com/AnishCoder2006/Digital-Heroes", live: "https://digital-heroes-chi-teal.vercel.app" },
     { kind: "Internship assignment", name: "Science Diagram Maker", text: "Asks Gemini for animated science diagrams as SVG, checks each against six rules in code, retries once with the exact failures, then a reviewer approves. 42 tests.", tags: ["Next.js", "TypeScript", "Gemini API", "SVG"], code: "https://github.com/AnishCoder2006/ScienceExperiment-", live: "https://science-experiment-nine.vercel.app" },
