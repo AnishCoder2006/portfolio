@@ -28,7 +28,7 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 img { display: block; max-width: 100%; height: auto; }
 code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; }
-.soft, time { color: var(--soft); }
+.soft { color: var(--soft); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 2; background: var(--raise); padding: 10px 16px; }
 
@@ -53,10 +53,10 @@ code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; }
 .recent h2 { font-size: 19px; letter-spacing: 0; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .recent > a { display: inline-block; margin-top: 16px; font-weight: 500; }
 
-.prs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding-block: 12px; border-bottom: 1px solid var(--rule); line-height: 1.4; }
-.prs a { grid-column: 1 / -1; text-decoration: none; }
+.prs li { display: grid; gap: 2px; padding-block: 12px; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.prs a { text-decoration: none; }
 .prs a:hover { text-decoration: underline; }
-.prs span, .prs time { font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.prs span { font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .band { padding-block: var(--gap) 0; }
 .intro { max-width: 40em; margin-top: 18px; color: var(--soft); font-size: 19px; }

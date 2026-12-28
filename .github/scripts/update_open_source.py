@@ -4,7 +4,6 @@ Reads data/open-source.json for project names and one-line notes. A pull
 request without a note is listed under its own title.
 """
 import collections
-import datetime
 import html
 import json
 import os
@@ -56,13 +55,8 @@ def shape(item):
             "merged": item["pull_request"]["merged_at"], "text": NOTES.get(key, item["title"])}
 
 
-def date(pr):
-    day = datetime.date.fromisoformat(pr["merged"][:10])
-    return f'<time datetime="{day}">{day.day} {day:%b %Y}</time>'
-
-
 def row(pr, label):
-    return f'<li><a href="{esc(pr["url"])}">{esc(pr["text"])}</a><span>{label} #{pr["number"]}</span>{date(pr)}</li>'
+    return f'<li><a href="{esc(pr["url"])}">{esc(pr["text"])}</a><span>{label} #{pr["number"]}</span></li>'
 
 
 def replace(page, blocks):
