@@ -14,7 +14,7 @@
   --gap: clamp(72px, 10vw, 128px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 40px); }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
@@ -36,7 +36,7 @@ code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; }
 .block { color-scheme: dark; --bg: #17191c; --raise: #212429; --rule: #373a40; --soft: #b7b5b0; background: var(--bg); color: var(--ink); }
 .contact { color-scheme: light; --bg: #ff7a33; --raise: #ff7a33; --ink: #151618; --rule: #151618; --accent: #151618; background: var(--bg); color: var(--ink); }
 
-.top { border-bottom: 1px solid var(--rule); }
+.top { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--rule); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 16px; }
 .top a { display: inline-block; padding-block: 6px; text-decoration: none; }
 .top .me { font: 600 19px var(--display); margin-right: auto; }
@@ -125,7 +125,7 @@ td:nth-child(2) { white-space: nowrap; }
 .features h3 { font-size: 24px; line-height: 1.2; }
 .features p + p { margin-top: 10px; }
 .features .where { margin-top: 10px; font-size: 15px; color: var(--soft); }
-.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px clamp(32px, 5vw, 64px); margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--ink); scroll-margin-top: 16px; }
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px clamp(32px, 5vw, 64px); margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--ink); }
 .project header p { color: var(--soft); margin-top: 6px; }
 .project .prs li:first-child { padding-top: 0; }
 
@@ -142,6 +142,8 @@ td:nth-child(2) { white-space: nowrap; }
   .top .wrap { gap: 0; justify-content: space-between; }
   .top a { font-size: 15.5px; }
   .top .me { font-size: 19px; }
+  /* The name scrolls away and the links stay. */
+  .top { top: -50px; }
   thead { position: absolute; clip-path: inset(50%); }
   table, tbody, caption { display: block; }
   tbody tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
