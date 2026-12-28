@@ -81,16 +81,25 @@ order = sorted(groups, key=lambda o: (not project(o).get("cncf"), -len(groups[o]
 cncf = [o for o in order if project(o).get("cncf")]
 counts = {"total": str(len(prs)), "projects": str(len(groups)), "cncf": str(sum(len(groups[o]) for o in cncf))}
 
-recent = "\n" + "\n".join(row(pr, esc(project(pr["owner"])["name"])) for pr in prs[:5]) + "\n"
+# The newest pull request from each CNCF project, so that one busy project does not fill the list.
+latest = sorted((groups[o][0] for o in cncf), key=lambda pr: pr["merged"], reverse=True)
+recent = "\n" + "\n".join(row(pr, esc(project(pr["owner"])["name"])) for pr in latest[:3]) + "\n"
 summary = "\n" + "\n".join(
     f'<li><a href="/open-source#{o}"><b>{esc(project(o)["name"])}</b></a><p>{esc(project(o)["summary"])}</p>'
     f'<span><strong>{len(groups[o])}</strong> merged</span></li>' for o in cncf) + "\n"
 everything = "\n"
+single = [o for o in order if len(groups[o]) == 1 and not project(o).get("cncf")]
 for o in order:
+    if o in single:
+        continue
     p = project(o)
     rows = "\n".join(row(pr, esc(pr["repo"])) for pr in groups[o])
     everything += (f'<section class="project" id="{o}"><header><h3>{esc(p["name"])}</h3><p>{esc(p["about"])}</p>'
                    f'<p class="count"><strong>{len(groups[o])}</strong> merged</p></header>\n<ul class="prs">\n{rows}\n</ul></section>\n')
+if single:
+    rows = "\n".join(row(groups[o][0], esc(project(o)["name"])) for o in single)
+    everything += (f'<section class="project"><header><h3>Also contributed to</h3><p>One pull request each</p></header>\n'
+                   f'<ul class="prs">\n{rows}\n</ul></section>\n')
 
 replace("index.html", {**counts, "recent": recent, "summary": summary})
 replace("open-source.html", {**counts, "all": everything})
