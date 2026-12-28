@@ -1,33 +1,28 @@
 # Portfolio
 
-Personal portfolio of Anish S H, live at **https://anish-sh.vercel.app**.
+Personal site of Anish S H, live at **https://anish-sh.vercel.app**.
 
-One static page with no build step: `index.html` plus `assets/`.
+Two static pages with no JavaScript and no build step: `index.html` and `open-source.html`, styled by
+`assets/site.css`. Vercel deploys every push to `main`.
 
-## Preview
+## Open source data
 
-Open `index.html` in a browser.
+`.github/workflows/open-source.yml` runs once a day. It asks GitHub for merged pull requests in other people's
+repositories and rewrites the marked parts of both pages, such as `<!-- recent -->`. Edits inside those markers are
+overwritten.
 
-## Updating the résumé
+`data/open-source.json` holds what GitHub doesn't know: project names, descriptions and a one-line note for each pull
+request. A new pull request shows its own title until it has a note.
 
-The site serves `resume.pdf` from this folder: it opens from the top bar and downloads from the hero and Contact
-buttons as `Anish-S-H-Resume.pdf`. To update it, replace `resume.pdf` with the new file, commit and push.
-
-## Publish for free
-
-**GitHub Pages**
-
-1. Create a public repository named `AnishCoder2006.github.io`.
-2. Upload `index.html`, `README.md` and the `assets` folder (and `resume.pdf`).
-3. The site is live at https://anishcoder2006.github.io within a minute or two.
-
-**Vercel**
-
-Import the repository at vercel.com/new. There is nothing to configure; it deploys as a static site.
+To run it by hand: `python .github/scripts/update_open_source.py`
 
 ## Edit
 
-- Text: edit `index.html` directly; every section is plain HTML.
-- The chaos-drill chart and the before/after rows are drawn from the `phases` and `fixes` arrays in the script at the
-  bottom of `index.html`.
-- Colours are the variables at the top of the `<style>` block (`--hot` is the orange).
+- **Text:** edit the HTML directly, outside the markers.
+- **Colours and type:** the variables at the top of `assets/site.css`. Each colour lists its light and dark value.
+- **Résumé:** replace `resume.pdf`.
+
+## Preview
+
+Run `python -m http.server` in this folder and open http://localhost:8000. The clean `/open-source` address only
+works on Vercel, so open `/open-source.html` locally.

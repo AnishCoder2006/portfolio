@@ -1,0 +1,43 @@
+{
+  "projects": {
+    "kubescape": {"name": "Kubescape", "cncf": true, "about": "Kubernetes security scanner", "summary": "A new CLI command, admission policies for API server controls, and fixes to the tool that repairs manifests."},
+    "open-telemetry": {"name": "OpenTelemetry Go", "cncf": true, "about": "Tracing, metrics and logs for Go", "summary": "Exporters that shut down on time, and missing API documentation."},
+    "jaegertracing": {"name": "Jaeger", "cncf": true, "about": "Distributed tracing", "summary": "A clean shutdown for remote storage, and correct date cutoffs when old indices are cleaned up."},
+    "opencost": {"name": "OpenCost", "cncf": true, "about": "Kubernetes cost monitoring", "summary": "A shutdown crash, and totals that were added up wrongly."},
+    "SdSarthak": {"name": "AegisAI", "about": "GirlScript Summer of Code 2026"},
+    "unikraft": {"name": "Unikraft", "about": "Unikernel development kit"},
+    "keploy": {"name": "Keploy", "about": "API testing"},
+    "edulinq": {"name": "Autograder Server", "about": "Automatic grading for courses"},
+    "GitMetricsLab": {"name": "GitHub Tracker", "about": "GirlScript Summer of Code 2026"}
+  },
+  "notes": {
+    "kubescape/kubescape#7562": "Refuse to apply a fix when the Helm post-renderer patch it targets has gone stale",
+    "kubescape/kubescape#7557": "Fix manifests whose last value is an empty anchor, which used to fail with an error",
+    "kubescape/kubescape#7153": "Add kubescape prioritize, which ranks workloads by their most urgent vulnerability",
+    "kubescape/cel-admission-library#259": "Add admission policies for the API server's profiling, audit and lookup settings",
+    "kubescape/cel-admission-library#256": "Read a line break in --authorization-mode the way the API server does",
+    "kubescape/cel-admission-library#248": "Add eight admission policies for API server plugins and the secure port",
+    "kubescape/cel-admission-library#247": "Document that the API server controls do not cover K3s",
+    "kubescape/cel-admission-library#245": "Add admission policies for the API server's identity and authentication flags",
+    "kubescape/cel-admission-library#244": "Add admission policies for controls C-0253, C-0305 and C-0306",
+    "kubescape/kubevuln#1347": "Match Docker Hardened Images against their own advisories instead of Debian's",
+    "open-telemetry/opentelemetry-go#9718": "Make Shutdown respect its deadline while an OTLP metric export is in flight",
+    "open-telemetry/opentelemetry-go#9716": "Document every metric aggregation kind",
+    "open-telemetry/opentelemetry-go#9748": "Document the log EnabledParameters fields",
+    "open-telemetry/opentelemetry-go#9749": "Document how each SamplingResult field affects a span",
+    "jaegertracing/jaeger#10466": "Let requests in flight finish when remote storage shuts down",
+    "jaegertracing/jaeger#10463": "Count index lookback from now, so new indices are not dropped just after midnight",
+    "jaegertracing/jaeger#10462": "Reject a day count so large that the clean-up cutoff overflows",
+    "opencost/opencost#4458": "Stop a crash on shutdown when Kubernetes is disabled",
+    "opencost/opencost#4407": "Skip an empty summary range instead of accumulating it",
+    "opencost/opencost#4385": "Stop adding list unit prices together when aggregating custom costs",
+    "SdSarthak/AegisAI#987": "Refactor API docstrings and improve test coverage",
+    "SdSarthak/AegisAI#864": "Update the copyright notice",
+    "SdSarthak/AegisAI#861": "Correct the Windows setup commands in the docs",
+    "unikraft/catalog-core#153": "Simplify the documented GCC 15 workaround and link the upstream issue",
+    "unikraft/catalog-core#151": "Document a build workaround for libmusl with GCC 15",
+    "keploy/keploy#5689": "Resolve Postman variables in headers and request bodies on import",
+    "edulinq/autograder-server#237": "Reject zip entries that would be written outside the output directory",
+    "GitMetricsLab/github_tracker#557": "Improve the username page with a loading state and error handling"
+  }
+}

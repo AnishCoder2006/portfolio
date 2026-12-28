@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Open source work by Anish S H</title>
+<meta name="description" content="Merged pull requests in Kubescape, OpenTelemetry Go, Jaeger, OpenCost and other projects, with the best ones explained.">
+<link rel="canonical" href="https://anish-sh.vercel.app/open-source">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open source work by Anish S H">
+<meta property="og:description" content="Merged pull requests in Kubescape, OpenTelemetry Go, Jaeger, OpenCost and other projects, with the best ones explained.">
+<meta property="og:url" content="https://anish-sh.vercel.app/open-source">
+<meta property="og:image" content="https://anish-sh.vercel.app/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anish S H, backend and cloud-native developer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon.png">
+<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top block">
+<nav class="wrap" aria-label="Main">
+<a class="me" href="/">Anish S H</a>
+<a href="/#projects">Projects</a>
+<a href="/open-source" aria-current="page">Open source</a>
+<a href="/#about">About</a>
+<a href="/resume.pdf">Résumé</a>
+<a href="/#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<section class="block"><div class="wrap page">
+<h1>Open source</h1>
+<p class="intro"><!-- total -->28<!-- /total --> merged pull requests in <!-- projects -->9<!-- /projects --> projects, <!-- cncf -->20<!-- /cncf --> of them in CNCF projects. Most of it is about security policy, clean shutdowns and correct numbers.</p>
+</div></section>
+<div class="wrap">
+
+<section class="band">
+<h2>Work worth reading</h2>
+<ul class="features">
+<li><div><h3><a href="https://github.com/open-telemetry/opentelemetry-go/pull/9718">Exporters that shut down on time</a></h3><p class="where">OpenTelemetry Go #9718, bug fix</p></div><div><p>Shutting down an OTLP metric exporter ignored its own deadline. If an export was already in flight, the program waited for that export instead.</p><p>Shutdown still waits for the export, but now cancels it once the deadline passes. The new tests cover both exporters and failed before the fix.</p></div></li>
+<li><div><h3><a href="https://github.com/kubescape/kubescape/pull/7153">A command that says what to fix first</a></h3><p class="where">Kubescape #7153, new feature</p></div><div><p><code>kubescape prioritize</code> ranks the workloads in a cluster by their most urgent known vulnerability, as a table or as JSON.</p><p>It calls the same code as Kubescape's existing AI tool, so both always give the same ranking.</p></div></li>
+<li><div><h3><a href="https://github.com/kubescape/cel-admission-library/pull/248">Admission policies for the API server</a></h3><p class="where">Kubescape cel-admission-library #248, new policies</p></div><div><p>Kubescape is adding CEL versions of its Rego security rules, because Kubernetes can enforce CEL by itself. This adds eight, for API server plugins and the secure port.</p><p>It is one of several batches: <a href="https://github.com/kubescape/cel-admission-library/pull/244">#244</a>, <a href="https://github.com/kubescape/cel-admission-library/pull/245">#245</a> and <a href="https://github.com/kubescape/cel-admission-library/pull/259">#259</a> are merged too.</p></div></li>
+<li><div><h3><a href="https://github.com/jaegertracing/jaeger/pull/10463">Indices that vanished just after midnight</a></h3><p class="where">Jaeger #10463, bug fix</p></div><div><p>The clean-up tool counted days back from the next midnight. A run at 00:05 could hide data stored minutes earlier.</p><p>It now counts back from the current time. The change sits behind a feature gate, so operators can switch back.</p></div></li>
+<li><div><h3><a href="https://github.com/opencost/opencost/pull/4458">A crash when stopping without Kubernetes</a></h3><p class="where">OpenCost #4458, bug fix</p></div><div><p>When it ran without Kubernetes, OpenCost crashed on being told to stop, before it had closed its own pipeline and server.</p><p>A missing check caused it. I also split the shutdown path out so that it could be tested, and added that test.</p></div></li>
+</ul>
+</section>
+
+<section class="band">
+<h2>Every merged pull request</h2>
+<!-- all -->
+<section class="project" id="kubescape"><header><h3>Kubescape</h3><p>Kubernetes security scanner</p><p class="count"><strong>10</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/259">Add admission policies for the API server&#x27;s profiling, audit and lookup settings</a><span>cel-admission-library #259</span><time datetime="2026-12-27">27 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/kubescape/pull/7557">Fix manifests whose last value is an empty anchor, which used to fail with an error</a><span>kubescape #7557</span><time datetime="2026-12-27">27 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/kubescape/pull/7562">Refuse to apply a fix when the Helm post-renderer patch it targets has gone stale</a><span>kubescape #7562</span><time datetime="2026-12-27">27 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/kubevuln/pull/1347">Match Docker Hardened Images against their own advisories instead of Debian&#x27;s</a><span>kubevuln #1347</span><time datetime="2026-12-26">26 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/256">Read a line break in --authorization-mode the way the API server does</a><span>cel-admission-library #256</span><time datetime="2026-12-26">26 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/248">Add eight admission policies for API server plugins and the secure port</a><span>cel-admission-library #248</span><time datetime="2026-12-25">25 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/247">Document that the API server controls do not cover K3s</a><span>cel-admission-library #247</span><time datetime="2026-12-23">23 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/kubescape/pull/7153">Add kubescape prioritize, which ranks workloads by their most urgent vulnerability</a><span>kubescape #7153</span><time datetime="2026-12-23">23 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/244">Add admission policies for controls C-0253, C-0305 and C-0306</a><span>cel-admission-library #244</span><time datetime="2026-12-23">23 Dec 2026</time></li>
+<li><a href="https://github.com/kubescape/cel-admission-library/pull/245">Add admission policies for the API server&#x27;s identity and authentication flags</a><span>cel-admission-library #245</span><time datetime="2026-12-23">23 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="open-telemetry"><header><h3>OpenTelemetry Go</h3><p>Tracing, metrics and logs for Go</p><p class="count"><strong>4</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/open-telemetry/opentelemetry-go/pull/9718">Make Shutdown respect its deadline while an OTLP metric export is in flight</a><span>opentelemetry-go #9718</span><time datetime="2026-12-11">11 Dec 2026</time></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-go/pull/9716">Document every metric aggregation kind</a><span>opentelemetry-go #9716</span><time datetime="2026-12-09">9 Dec 2026</time></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-go/pull/9748">Document the log EnabledParameters fields</a><span>opentelemetry-go #9748</span><time datetime="2026-12-09">9 Dec 2026</time></li>
+<li><a href="https://github.com/open-telemetry/opentelemetry-go/pull/9749">Document how each SamplingResult field affects a span</a><span>opentelemetry-go #9749</span><time datetime="2026-12-09">9 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="jaegertracing"><header><h3>Jaeger</h3><p>Distributed tracing</p><p class="count"><strong>3</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/jaegertracing/jaeger/pull/10463">Count index lookback from now, so new indices are not dropped just after midnight</a><span>jaeger #10463</span><time datetime="2026-12-24">24 Dec 2026</time></li>
+<li><a href="https://github.com/jaegertracing/jaeger/pull/10466">Let requests in flight finish when remote storage shuts down</a><span>jaeger #10466</span><time datetime="2026-12-16">16 Dec 2026</time></li>
+<li><a href="https://github.com/jaegertracing/jaeger/pull/10462">Reject a day count so large that the clean-up cutoff overflows</a><span>jaeger #10462</span><time datetime="2026-12-16">16 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="opencost"><header><h3>OpenCost</h3><p>Kubernetes cost monitoring</p><p class="count"><strong>3</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/opencost/opencost/pull/4458">Stop a crash on shutdown when Kubernetes is disabled</a><span>opencost #4458</span><time datetime="2026-12-17">17 Dec 2026</time></li>
+<li><a href="https://github.com/opencost/opencost/pull/4407">Skip an empty summary range instead of accumulating it</a><span>opencost #4407</span><time datetime="2026-12-16">16 Dec 2026</time></li>
+<li><a href="https://github.com/opencost/opencost/pull/4385">Stop adding list unit prices together when aggregating custom costs</a><span>opencost #4385</span><time datetime="2026-12-16">16 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="SdSarthak"><header><h3>AegisAI</h3><p>GirlScript Summer of Code 2026</p><p class="count"><strong>3</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/SdSarthak/AegisAI/pull/987">Refactor API docstrings and improve test coverage</a><span>AegisAI #987</span><time datetime="2026-06-23">23 Jun 2026</time></li>
+<li><a href="https://github.com/SdSarthak/AegisAI/pull/861">Correct the Windows setup commands in the docs</a><span>AegisAI #861</span><time datetime="2026-05-31">31 May 2026</time></li>
+<li><a href="https://github.com/SdSarthak/AegisAI/pull/864">Update the copyright notice</a><span>AegisAI #864</span><time datetime="2026-05-31">31 May 2026</time></li>
+</ul></section>
+<section class="project" id="unikraft"><header><h3>Unikraft</h3><p>Unikernel development kit</p><p class="count"><strong>2</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/unikraft/catalog-core/pull/153">Simplify the documented GCC 15 workaround and link the upstream issue</a><span>catalog-core #153</span><time datetime="2026-12-24">24 Dec 2026</time></li>
+<li><a href="https://github.com/unikraft/catalog-core/pull/151">Document a build workaround for libmusl with GCC 15</a><span>catalog-core #151</span><time datetime="2026-12-22">22 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="edulinq"><header><h3>Autograder Server</h3><p>Automatic grading for courses</p><p class="count"><strong>1</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/edulinq/autograder-server/pull/237">Reject zip entries that would be written outside the output directory</a><span>autograder-server #237</span><time datetime="2026-12-25">25 Dec 2026</time></li>
+</ul></section>
+<section class="project" id="GitMetricsLab"><header><h3>GitHub Tracker</h3><p>GirlScript Summer of Code 2026</p><p class="count"><strong>1</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/GitMetricsLab/github_tracker/pull/557">Improve the username page with a loading state and error handling</a><span>github_tracker #557</span><time datetime="2026-05-31">31 May 2026</time></li>
+</ul></section>
+<section class="project" id="keploy"><header><h3>Keploy</h3><p>API testing</p><p class="count"><strong>1</strong> merged</p></header>
+<ul class="prs">
+<li><a href="https://github.com/keploy/keploy/pull/5689">Resolve Postman variables in headers and request bodies on import</a><span>keploy #5689</span><time datetime="2026-12-23">23 Dec 2026</time></li>
+</ul></section>
+<!-- /all -->
+<p class="after"><a href="https://github.com/search?q=author%3AAnishCoder2006+is%3Apr+is%3Aopen+-user%3AAnishCoder2006&amp;type=pullrequests">See the pull requests still in review on GitHub</a></p>
+</section>
+</div>
+<section class="contact block"><div class="wrap"><h2>Working on one of these projects?</h2><a class="mail" href="mailto:anishhhh2006@gmail.com">anishhhh2006@gmail.com</a></div></section>
+</main>
+<footer class="foot block"><div class="wrap"><span>Anish S H, Bengaluru, India</span><a href="https://github.com/AnishCoder2006/portfolio">Source of this site</a></div></footer>
+</body>
+</html>
